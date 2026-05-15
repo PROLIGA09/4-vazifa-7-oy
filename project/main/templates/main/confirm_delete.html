@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+<p><b>{{ elon.name }}</b> siz rostdan ham shu elonni o'chirmoqchimisiz?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Ha</button>
+</form>
+<a href="{% url 'detail' elon.id %}" class="btn btn-success">Ortga</a>
+{% endblock main %}
